@@ -9,8 +9,9 @@
 	<name>Root</name>
 
 	<properties>
-		<revision>8.3.0</revision>
+		<revision>9.1.0-RC.1</revision>
 		<cspace.services.version>${revision}</cspace.services.version>
+		<java.version>21</java.version>
 		<temp.war.location>${basedir}/tmp</temp.war.location>
 		<cspace.tool.csmake>csmake</cspace.tool.csmake>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -22,12 +23,12 @@
 		<repository>
 			<id>cspace</id>
 			<name>cspace-libs-release-local</name>
-			<url>s3://cspace-maven-repo/libs-release-local</url>
+			<url>s3://cspace-program-production-cdn-cspace-maven/libs-release-local</url>
 		</repository>
 		<snapshotRepository>
 			<id>cspace</id>
 			<name>cspace-libs-snapshot-local</name>
-			<url>s3://cspace-maven-repo/libs-snapshot-local</url>
+			<url>s3://cspace-program-production-cdn-cspace-maven/libs-snapshot-local</url>
 		</snapshotRepository>
 	</distributionManagement>
 
@@ -45,7 +46,6 @@
 		<module>cspi-installation</module>
 
 		<module>tomcat-main</module>
-		<module>war-entry</module>
 	</modules>
 
 	<repositories>
@@ -61,7 +61,7 @@
 		<repository>
 			<id>cspace-libs-release-local</id>
 			<name>cspace-libs-release-local</name>
-			<url>https://cspace-maven-repo.s3-us-west-2.amazonaws.com/libs-release-local</url>
+			<url>https://cspace-maven.collectionspace.org/libs-release-local</url>
 			<snapshots>
 				<enabled>false</enabled>
 			</snapshots>
@@ -69,7 +69,7 @@
 		<repository>
 			<id>cspace-libs-snapshot-local</id>
 			<name>cspace-libs-snapshot-local</name>
-			<url>https://cspace-maven-repo.s3-us-west-2.amazonaws.com/libs-snapshot-local</url>
+			<url>https://cspace-maven.collectionspace.org/libs-snapshot-local</url>
 			<releases>
 				<enabled>false</enabled>
 			</releases>
@@ -92,7 +92,7 @@
 		<pluginRepository>
 			<id>cspace-plugins-release-local</id>
 			<name>cspace-plugins-release-local</name>
-			<url>https://cspace-maven-repo.s3-us-west-2.amazonaws.com/plugins-release-local</url>
+			<url>https://cspace-maven.collectionspace.org/plugins-release-local</url>
 			<snapshots>
 				<enabled>false</enabled>
 			</snapshots>
@@ -230,19 +230,9 @@
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-compiler-plugin</artifactId>
-					<version>3.1</version>
+					<version>3.15.0</version>
 					<configuration>
-						<source>1.7</source>
-						<target>1.7</target>
-						<optimize>true</optimize>
-					</configuration>
-				</plugin>
-				<plugin>
-					<groupId>org.mortbay.jetty</groupId>
-					<artifactId>maven-jetty-plugin</artifactId>
-					<version>6.1.26</version>
-					<configuration>
-						<contextPath>chain</contextPath>
+						<release>${java.version}</release>
 					</configuration>
 				</plugin>
 			</plugins>
@@ -292,33 +282,6 @@
 			            </goals>
 			        </execution>
 			    </executions>
-			</plugin>
-			<plugin>
-				<artifactId>maven-antrun-plugin</artifactId>
-				<version>1.8</version>
-				<executions>
-					<execution>
-						<id>check-environment-vars</id>
-						<phase>validate</phase>
-						<goals>
-							<goal>run</goal>
-						</goals>
-						<configuration>
-							<tasks>
-								<!-- <fail unless="${env.JEE_PORT}"
-									message="Required environment variable JEE_PORT has not been set.  Use 8180 as a default value." /> -->
-								<property environment="env"></property>
-								<fail message="Failed to set JEE_PORT environment variable.  Set it using 8180 as a default value.">
-									<condition>
-										<not>
-											<isset property="env.JEE_PORT"></isset>
-										</not>
-									</condition>
-								</fail>
-							</tasks>
-						</configuration>
-					</execution>
-				</executions>
 			</plugin>
 
 			<plugin>
